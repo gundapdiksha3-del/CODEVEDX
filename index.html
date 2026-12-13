@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <title>Northstar — Everyday goods, thoughtfully made</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Northstar home"><span class="brand-mark">✳</span> northstar</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#shop">Shop</a>
+        <a href="#about">Our story</a>
+      </nav>
+      <div class="header-actions">
+        <button class="text-button account-button" id="accountButton" type="button">Sign in</button>
+        <button class="cart-button" id="openCart" type="button" aria-label="Open shopping cart">Bag <span id="cartCount">0</span></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="about">
+        <div class="hero-copy">
+          <p class="eyebrow">GOOD THINGS, MADE TO LAST</p>
+          <h1>A little more<br />joy in the everyday.</h1>
+          <p class="hero-description">Considered essentials for slower mornings, brighter spaces, and all the moments in between.</p>
+          <a class="primary-link" href="#shop">Explore the collection <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-art" aria-label="Colorful selection of home and lifestyle goods" role="img">
+          <div class="sun"></div><div class="art-card art-card-one">SLOW<br />MORNINGS</div><div class="art-card art-card-two">✿</div><div class="art-vase"></div><div class="art-flower">✳</div>
+          <span class="art-caption">MADE FOR THE EVERYDAY</span>
+        </div>
+      </section>
+
+      <section class="shop-section" id="shop">
+        <div class="section-heading">
+          <div><p class="eyebrow">THE NORTHSTAR EDIT</p><h2>Find your new favorite.</h2></div>
+          <p class="section-note">Useful things. Beautifully considered.</p>
+        </div>
+        <div class="shop-controls">
+          <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search the collection" aria-label="Search products" /></label>
+          <label class="select-wrap"><span class="sr-only">Filter by category</span><select id="categoryFilter"><option value="all">All categories</option><option value="Home">Home</option><option value="Accessories">Accessories</option><option value="Wellness">Wellness</option></select></label>
+          <label class="select-wrap"><span class="sr-only">Sort products</span><select id="sortSelect"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A to Z</option></select></label>
+        </div>
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <section class="newsletter">
+        <p class="eyebrow">A NOTE FROM NORTHSTAR</p><h2>Good things in your inbox.</h2>
+        <p>New arrivals, thoughtful finds, and a little inspiration for your everyday.</p>
+        <form id="newsletterForm" class="newsletter-form"><label class="sr-only" for="newsletterEmail">Email address</label><input id="newsletterEmail" type="email" placeholder="Your email address" required /><button type="submit">Count me in <span aria-hidden="true">→</span></button></form>
+        <p class="newsletter-message" id="newsletterMessage" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer"><a class="brand" href="#top"><span class="brand-mark">✳</span> northstar</a><p>Thoughtful goods for everyday living.</p><span>© 2025 Northstar Studio</span></footer>
+
+    <div class="overlay" id="overlay" hidden></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+      <div class="drawer-heading"><div><p class="eyebrow">YOUR PICKS</p><h2>Your bag <span id="drawerCount"></span></h2></div><button class="icon-button" id="closeCart" aria-label="Close shopping cart" type="button">×</button></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="empty-cart" id="emptyCart"><span class="empty-icon">✳</span><h3>Your bag is taking a breather.</h3><p>Find something lovely to bring home.</p><button class="outline-button" id="continueShopping" type="button">Keep exploring</button></div>
+      <div class="cart-summary" id="cartSummary"><div class="subtotal-line"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><p>Shipping and taxes calculated at checkout.</p><button class="checkout-button" id="checkoutButton" type="button">Continue to checkout <span>→</span></button><p class="demo-note">Demo checkout — no payment will be taken.</p></div>
+    </aside>
+
+    <section class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+      <button class="icon-button modal-close" data-close-modal aria-label="Close sign in" type="button">×</button>
+      <p class="eyebrow">WELCOME TO NORTHSTAR</p><h2 id="authTitle">Good to see you.</h2><p class="modal-intro">Sign in or create an account to continue. This is a front-end demo only.</p>
+      <div class="auth-tabs"><button class="auth-tab active" type="button" data-auth-mode="signin">Sign in</button><button class="auth-tab" type="button" data-auth-mode="signup">Create account</button></div>
+      <form id="authForm"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required /><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required /><p class="form-error" id="authError" aria-live="polite"></p><button class="checkout-button" id="authSubmit" type="submit">Sign in <span>→</span></button></form>
+      <p class="fine-print">Demo only: credentials are not sent to a server or saved.</p>
+    </section>
+
+    <section class="modal checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+      <button class="icon-button modal-close" data-close-modal aria-label="Close checkout" type="button">×</button>
+      <p class="eyebrow">ALMOST YOURS</p><h2 id="checkoutTitle">Checkout</h2><p class="modal-intro">Signed in as <strong id="checkoutEmail"></strong></p>
+      <form id="checkoutForm"><div class="form-two"><div><label for="fullName">Full name</label><input id="fullName" autocomplete="name" required /></div><div><label for="checkoutEmailInput">Email</label><input id="checkoutEmailInput" type="email" autocomplete="email" required /></div></div><label for="shippingAddress">Shipping address</label><input id="shippingAddress" autocomplete="street-address" placeholder="Street address" required /><div class="form-two"><div><label for="city">City</label><input id="city" autocomplete="address-level2" required /></div><div><label for="postalCode">Postal code</label><input id="postalCode" autocomplete="postal-code" required /></div></div><label for="paymentMethod">Payment method</label><select id="paymentMethod"><option>Card (demo only)</option><option>PayPal (demo only)</option></select><p class="checkout-total">Order total <strong id="checkoutTotal">$0.00</strong></p><p class="demo-callout">Demo payment: no card details are collected and no charge is made.</p><button class="checkout-button" type="submit">Place demo order <span>→</span></button></form>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+  </html>
